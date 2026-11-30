@@ -7,6 +7,7 @@ This folder is part of your repository. Notebooks save here what a later noteboo
 |---|---|---|
 | `progress.json` | the last cell of every notebook with a check (`finish(...)`) | the first cell of later notebooks (`needs(...)`), and your grader |
 | `m1_attributes_sample_<dataset>.jsonl` | Module 1, `08_enrich_embed` | your grader (the LLM sample you submit); the notebook shows it again without calling the LLM |
+| `m1_results_<dataset>.md` | Module 1, `11_compare`: the result tables of your project, written from your run | your grader, and you when you write the report |
 | `m1_report.md` | you: the Module 1 project report, filled in from the template that is already there | your grader (`modules/m1_foundations/project/brief.md`) |
 
 **Pass, then push.** Colab deletes everything when a session ends. The last cell of a notebook, "Before you move
