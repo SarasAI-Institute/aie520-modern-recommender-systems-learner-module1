@@ -48,7 +48,7 @@ REFERENCE = {
     "m1.04.like_share": ("share of ratings that are likes",
                          lambda ratings: float((ratings.rating >= load_config()["positive"]["min_rating"]).mean())),
     "m1.04.period": ("period of 15 March 2022", lambda: _period_of("2022-03-15")),
-    "m1.04.never_rated": ("movies out by the end of P1 that the user never rated in P1",
+    "m1.04.never_rated": ("movies rated by the end of P1 that the user never rated in P1",
                           lambda user_p1, catalog_p1: len(set(catalog_p1) - set(user_p1.movieId))),
     # Module 1, Video 7
     "m1.07.cosine": ("cosine between the two genre vectors", lambda a, b: _cosine(a, b)),
