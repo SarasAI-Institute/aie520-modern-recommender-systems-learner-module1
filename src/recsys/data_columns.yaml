@@ -1,0 +1,137 @@
+# Every column of every table a learner gets, in the order the columns appear in the file: its name, its type
+# and what it means (and, for items_enriched, what the course uses it for). This is the one place they are
+# written. Each key is a name from `data` in course.yaml, which gives the file's name.
+#
+# Read with recsys.data.data_dictionary() (everything) or recsys.data.data_columns() (the names only).
+#
+# The column tables of docs/data_contract.md are made from this file.
+#
+# `meaning` and `use` are Markdown, placed in a table cell as they are.
+
+ratings:
+  - name: userId
+    type: int
+    meaning: 'MovieLens user id'
+  - name: movieId
+    type: int
+    meaning: 'MovieLens movie id'
+  - name: rating
+    type: float
+    meaning: '0.5 to 5.0 in half stars; 4.0 or more is a **like**'
+  - name: timestamp
+    type: int
+    meaning: 'When the rating was made, in Unix seconds (UTC)'
+
+items:
+  - name: movieId
+    type: int
+    meaning: 'MovieLens movie id'
+  - name: title
+    type: str
+    meaning: 'MovieLens title with the year, e.g. `Heat (1995)`'
+  - name: genres
+    type: list
+    meaning: 'MovieLens genres (19 values, e.g. `Action|Crime`, or `(no genres listed)`)'
+  - name: title_year
+    type: int
+    meaning: 'The year in the title'
+  - name: imdbId
+    type: str
+    meaning: 'IMDb id without the `tt` prefix, e.g. `0113277`'
+  - name: tmdbId
+    type: int
+    meaning: 'TMDB id; empty for 2 movies'
+  - name: first_rated
+    type: date
+    meaning: 'The first rating of this movie anywhere in MovieLens. From this date the movie exists and may be recommended; earlier, it must not be'
+
+items_enriched:
+  - name: movieId
+    type: int
+    meaning: 'MovieLens movie id'
+    use: 'join key'
+  - name: imdbId
+    type: str
+    meaning: 'Same as in `items.csv`'
+  - name: tmdbId
+    type: int
+    meaning: 'Same as in `items.csv`'
+  - name: ml_title
+    type: str
+    meaning: 'Same as `title` in `items.csv`'
+  - name: ml_genres
+    type: list
+    meaning: 'Same as `genres` in `items.csv`'
+  - name: tmdb_title
+    type: str
+    meaning: 'TMDB title, without the year (may differ from the MovieLens title, e.g. translations)'
+    use: 'display'
+  - name: release_date
+    type: date
+    meaning: 'TMDB release date, `YYYY-MM-DD`'
+    use: 'feature'
+  - name: original_language
+    type: str
+    meaning: 'ISO 639-1 code, e.g. `en`, `fr`, `ja`'
+    use: 'feature'
+  - name: runtime
+    type: int
+    meaning: 'Minutes'
+    use: 'feature'
+  - name: tmdb_genres
+    type: list
+    meaning: 'TMDB genres (19 values, e.g. `Science Fiction`)'
+    use: '**embedded text**, feature'
+  - name: keywords
+    type: list
+    meaning: 'Community-added TMDB keywords'
+    use: '**avoid**: 99.5% of warm movies have them, 65% of cold ones; they pile up after release'
+  - name: director
+    type: list
+    meaning: 'Director names'
+    use: 'feature (later modules)'
+  - name: top_cast
+    type: list
+    meaning: 'Up to 5 lead actors, in billing order'
+    use: 'feature (later modules)'
+  - name: tagline
+    type: str
+    meaning: 'Marketing tagline'
+    use: '**avoid**: missing for half of cold movies'
+  - name: overview
+    type: str
+    meaning: 'Plot summary (median about 40 words)'
+    use: '**embedded text**; input to the LLM'
+  - name: poster_path
+    type: str
+    meaning: 'Poster image path; prepend `https://image.tmdb.org/t/p/w342` to view it'
+    use: 'display'
+  - name: fetch_status
+    type: str
+    meaning: '`ok` (10,796), `not_found` (98: id no longer on TMDB) or `no_tmdb_id` (2); other columns are empty unless `ok`'
+
+item_attributes:
+  - name: movieId
+    type: int
+    meaning: 'MovieLens movie id'
+  - name: mood
+    type: list
+    meaning: 'Up to 2 of: dark, tense, uplifting, whimsical, melancholic, romantic, humorous, thrilling, eerie'
+  - name: themes
+    type: list
+    meaning: 'Up to 3 of: revenge, coming of age, survival, family, friendship, love, crime, war, identity, power, redemption, betrayal, justice, technology, supernatural, adventure'
+  - name: setting
+    type: list
+    meaning: 'Up to 2 of: contemporary, historical, future, space, small town, big city, wilderness, fantasy world, school, prison, sea'
+  - name: audience
+    type: list
+    meaning: 'Up to 1 of: family, teen, adult'
+  - name: text
+    type: str
+    meaning: 'The labels as one sentence for embedding, e.g. `Mood: dark, tense. Themes: crime.`; what `load_attributes()` returns'
+  - name: model
+    type: str
+    meaning: 'The LLM that made the labels, e.g. `anthropic:claude-haiku-5-5`; empty for movies without usable text'
+  - name: prompt_version
+    type: str
+    meaning: '`recsys.enrich.PROMPT_VERSION` at the time, e.g. `v2`'

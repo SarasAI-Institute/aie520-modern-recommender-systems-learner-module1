@@ -1,0 +1,42 @@
+[project]
+name = "recsys"
+version = "0.1.0"
+description = "AIE520 Predictive Models and Modern Recommenders - course package"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"   # Colab runs 3.13; one Python for everyone
+dependencies = [
+    # Every version is pinned to what Google Colab ships (Python 3.13 runtime, checked 2026-11-22), so the
+    # setup cell reinstalls nothing there and a notebook prints the same numbers in every session.
+    # When Colab moves to a newer runtime, re-check these pins against `pip freeze` in a fresh session.
+    "matplotlib==3.10.0",
+    "numpy==2.4.6",
+    "pandas==2.2.3",
+    "pyarrow==23.0.1",
+    "pytest==8.4.2", # learners run the checks from notebooks (recsys.checks)
+    "python-dotenv==1.2.4",
+    "scipy==1.16.3",
+    "pyyaml==6.0.3",
+    "scikit-learn==1.6.1",
+]
+
+[project.optional-dependencies]
+# Pretrained text embeddings (M1 Video 8 onwards). Kept optional because it pulls in PyTorch.
+embed = ["sentence-transformers==5.7.0"]
+# LLM APIs for metadata enrichment (M1 Video 8). The subscription CLIs (claude, codex) need no extra.
+llm = ["anthropic==2.12.0", "openai==2.54.0"]
+
+[dependency-groups]
+# Local tools only, never installed in Colab; pinned to the versions in uv.lock.
+dev = [
+    "pytest==8.4.2", "jupyterlab==4.6.4", "ipykernel==7.4.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/recsys"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

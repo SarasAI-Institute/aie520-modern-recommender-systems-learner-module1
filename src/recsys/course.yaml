@@ -1,0 +1,47 @@
+# Course-wide settings (shipped inside the recsys package). Every module reads these values;
+# do not hard-code them in notebooks.
+
+course:
+  # The course's own repository. Notebooks never push to it by themselves; your repository is a copy with
+  # another name.
+  repository: "SarasAI-Institute/aie520-modern-recommender-systems-learner-module1"
+
+data:
+  # Folders inside the data root (see recsys.config.data_root): "lab" is the graded
+  # dataset; "demo" is a disjoint set of users with the same catalog, used in the
+  # code-along videos so that video output never matches lab answers.
+  variants:
+    lab: course_subset
+    demo: demo_subset
+  version: "2026.11.1"
+  # The file to download for each dataset ("lab" or "demo").
+  release_url: "https://github.com/SarasAI-Institute/aie520-modern-recommender-systems-learner-module1/releases/download/data-{version}/aie520-data-{version}-{variant}.tar.gz"
+  ratings: ratings.csv
+  items: items.csv
+  items_enriched: items_enriched.csv
+  item_attributes: item_attributes.csv   # the LLM attributes supplied with the data
+  item_embeddings: item_embeddings.npz   # the course encoder's vectors, supplied with the data
+
+# Period boundaries (start dates, inclusive). Each period ends where the next begins;
+# P3 ends at the last rating in the data.
+#   P1 = train, P2 = validation, P3 = test (refit on P1+P2 before testing on P3)
+periods:
+  P1: "2019-01-01"
+  P2: "2022-01-01"
+  P3: "2022-10-01"
+
+positive:
+  min_rating: 4.0                  # a rating >= 4 is the binary positive event (a "like")
+
+evaluation:
+  k: 10
+
+seed: 520
+
+encoder:
+  name: sentence-transformers/all-MiniLM-L6-v2   # pinned course encoder; record it with every embedding run
+
+content:
+  profile_size: 20                 # a user profile averages their most recent N positives in the training data
+  min_overview_words: 15           # shorter (or missing) overviews count as unusable text
+  cache_dir: cache                 # inside the data root; embeddings and LLM attributes (git-ignored)
